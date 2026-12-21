@@ -13,6 +13,7 @@ $root = Join-Path ([IO.Path]::GetTempPath()) ('ab-tests-' + [guid]::NewGuid().To
 $packages = "$root-packages"
 $script:passed = 0
 $script:jobs = @()
+$script:readyFiles = @()
 function Assert([bool]$Condition, [string]$Message) { if (!$Condition) { throw "FAILED: $Message" } }
 function Refuses([scriptblock]$Action, [string]$Pattern, [string]$Message) {
     $text = ''
@@ -26,12 +27,16 @@ function Get-Page([string]$Path = '/warmup.ashx', [int]$Port = $config.selectorP
 }
 function Start-Client([string]$Path, [string]$StopFile) {
     # A separate process keeps asking for the page, as a user would, until the file appears.
-    $job = Start-Job -ArgumentList "$repository\src\AbDeploy.psm1", "http://$($config.loopbackHost):$($config.selectorPort)$Path", (Get-AbSeal $config), $StopFile {
-        param($module, $url, $seal, $stop)
+    # It creates the ready file right before the first request, so the test does not depend on the speed of the machine.
+    $ready = "$packages\ready-$([guid]::NewGuid().ToString('N'))"
+    $job = Start-Job -ArgumentList "$repository\src\AbDeploy.psm1", "http://$($config.loopbackHost):$($config.selectorPort)$Path", (Get-AbSeal $config), $StopFile, $ready {
+        param($module, $url, $seal, $stop, $ready)
         Import-Module $module
+        [IO.File]::WriteAllText($ready, '')
         do { $r = Invoke-AbProbe $url @{ 'X-Ab-Seal' = $seal; 'X-Ab-Client' = '203.0.113.9' } 60; "$($r.Status) $($r.Slot) $($r.Body)"; if ($stop) { Start-Sleep -Milliseconds 25 } } while ($stop -and ![IO.File]::Exists($stop))
     }
     $script:jobs += $job
+    $script:readyFiles += $ready
     return $job
 }
 
@@ -96,7 +101,12 @@ try {
     $stop = "$packages\stop"
     $clients = @(1..3 | ForEach-Object { Start-Client '/warmup.ashx' $stop })
     $slow = Start-Client '/slow.ashx?seconds=12' ''
-    Start-Sleep -Seconds 4
+    $limit = [datetime]::UtcNow.AddSeconds(120)
+    while (@($script:readyFiles | Where-Object { ![IO.File]::Exists($_) }).Count) {
+        Assert ([datetime]::UtcNow -lt $limit) 'The simulated visitors did not start.'
+        Start-Sleep -Milliseconds 200
+    }
+    Start-Sleep -Seconds 2
     $result = Publish-AbRelease $config -Package $v2 -Release 2 -NoWatch
     Start-Sleep -Seconds 1
     [IO.File]::WriteAllText($stop, '')
@@ -191,6 +201,10 @@ try {
         Pass 'The IIS settings of the slots and of the entry are applied and undone.'
     }
     Write-Host "`n$($script:passed) groups passed."
+} catch {
+    # Shows the reason on the summary page of GitHub Actions, without having to open the log.
+    if ($env:GITHUB_ACTIONS) { Write-Host "::error title=Tests::$($_.Exception.Message -replace '\r?\n', ' ')" }
+    throw
 } finally {
     if ($script:jobs) { $script:jobs | Remove-Job -Force -ErrorAction SilentlyContinue }
     if ([IO.File]::Exists("$root\lab-processes.json")) { & "$repository\lab\Stop-AbLab.ps1" -Root $root | Out-Null }

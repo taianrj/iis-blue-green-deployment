@@ -6,9 +6,14 @@ jobs:
   windows:
     runs-on: windows-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        components: [caddy, stand-ins]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Download Caddy and check its hash
+        if: matrix.components == 'caddy'
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
@@ -17,8 +22,10 @@ jobs:
           Expand-Archive "$env:RUNNER_TEMP\caddy.zip" $folder
           if ((Get-FileHash "$folder\caddy.exe").Hash -ne '2622E239C79DF700B0EB92CBD950D1EDEE365E155A7859F358F0E55F002DF591') { throw 'Unexpected Caddy hash.' }
       - name: Test with Caddy (and IIS Express, if the image has it)
+        if: matrix.components == 'caddy'
         shell: powershell
         run: .\tests\Run-Tests.ps1 -Caddy "$env:RUNNER_TEMP\caddy\caddy.exe"
       - name: Test with the Node.js stand-ins
+        if: matrix.components == 'stand-ins'
         shell: powershell
         run: .\tests\Run-Tests.ps1 -StandIns
