@@ -1,0 +1,21 @@
+{
+  "root": "C:\\AbDeploy",
+  "appName": "MyApp",
+  "hostName": "www.example.com",
+  "siteName": "MyApp",
+  "selectorPort": 18080,
+  "slotPorts": { "A": 18081, "B": 18082 },
+  "runtimeVersion": "v4.0",
+  "healthPath": "/warmup",
+  "healthText": "ready",
+  "warmupPaths": [ "/", "/login" ],
+  "publicUrl": "https://www.example.com/warmup",
+  "preserve": [ "Web.config", "App_Data", "Uploads" ],
+  "minFreeMemoryMB": 2048,
+  "minFreeDiskGB": 5,
+  "warmupTimeoutSeconds": 240,
+  "watchMinutes": 10,
+  "watchIntervalSeconds": 15,
+  "entryRecycleTime": "04:30:00",
+  "jobs": { "path": "C:\\AbDeploy\\jobs", "healthUrl": "http://127.0.0.1:18083/warmup" }
+}

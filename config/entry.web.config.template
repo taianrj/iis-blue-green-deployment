@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fixed entry. This is the only file of the public site: the application lives in the slots. -->
+<configuration>
+  <system.webServer>
+    <caching enabled="false" enableKernelCache="false" />
+    <httpProtocol>
+      <customHeaders>
+        <remove name="X-Powered-By" />
+      </customHeaders>
+    </httpProtocol>
+    <security>
+      <requestFiltering>
+        <!-- Adjust to the largest upload of your application, in bytes. -->
+        <requestLimits maxAllowedContentLength="104857600" />
+      </requestFiltering>
+    </security>
+    <rewrite>
+      <rules>
+        <clear />
+        <rule name="AbBlockSensitiveFiles" stopProcessing="true">
+          <match url="^([^/]+\.(json|config|pem|pfx|key|bak|sql|asax|csproj|user|log|zip|cmd|ps1|pdb|old|orig)|(App_Data|bin)(/.*)?)$" />
+          <action type="CustomResponse" statusCode="404" statusReason="Not Found" />
+        </rule>
+        <rule name="AbHttps" stopProcessing="true">
+          <match url="^(.*)$" />
+          <conditions>
+            <add input="{HTTPS}" pattern="^off$" />
+            <add input="{HTTP_HOST}" pattern="^@@HOST_REGEX@@(:80)?$" />
+          </conditions>
+          <action type="Redirect" url="https://@@HOST@@/{R:1}" appendQueryString="true" redirectType="Permanent" />
+        </rule>
+        <rule name="AbToSelector" stopProcessing="true" responseCacheDirective="Never">
+          <match url="^(.*)$" />
+          <conditions>
+            <add input="{HTTPS}" pattern="^on$" />
+            <add input="{HTTP_HOST}" pattern="^@@HOST_REGEX@@(:443)?$" />
+          </conditions>
+          <serverVariables>
+            <!-- Always overwritten here, so a visitor cannot forge them. -->
+            <set name="HTTP_X_AB_SEAL" value="@@SEAL@@" />
+            <set name="HTTP_X_AB_CLIENT" value="{REMOTE_ADDR}" />
+          </serverVariables>
+          <action type="Rewrite" url="http://127.0.0.1:@@SELECTOR_PORT@@/{R:1}" appendQueryString="true" />
+        </rule>
+        <rule name="AbDenyOthers" stopProcessing="true">
+          <match url=".*" />
+          <action type="CustomResponse" statusCode="404" statusReason="Not Found" />
+        </rule>
+      </rules>
+      <outboundRules>
+        <rule name="AbHidePoweredBy" stopProcessing="false">
+          <match serverVariable="RESPONSE_X_POWERED_BY" pattern=".+" />
+          <action type="Rewrite" value="" />
+        </rule>
+        <rule name="AbHideSlot" stopProcessing="false">
+          <match serverVariable="RESPONSE_X_AB_SLOT" pattern=".+" />
+          <action type="Rewrite" value="" />
+        </rule>
+      </outboundRules>
+    </rewrite>
+  </system.webServer>
+</configuration>

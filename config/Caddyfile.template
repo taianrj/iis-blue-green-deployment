@@ -1,0 +1,29 @@
+# Local selector. It listens only on this machine and chooses the slot on every request:
+# if the file "active-B" exists in the state folder, slot B answers. Otherwise, slot A.
+# There is no reload, so requests already in progress finish on the slot where they started.
+{
+	admin off
+	persist_config off
+	auto_https off
+	servers {
+		trusted_proxies static 127.0.0.1/32 ::1/128
+	}
+}
+
+http://:@@SELECTOR_PORT@@ {
+	bind 127.0.0.1
+	@slotB file {
+		root "@@STATE_DIR@@"
+		try_files /active-B
+	}
+	route {
+		reverse_proxy @slotB @@LOOPBACK@@:@@PORT_B@@ {
+			header_up Host {upstream_hostport}
+			header_down X-Ab-Slot B
+		}
+		reverse_proxy @@LOOPBACK@@:@@PORT_A@@ {
+			header_up Host {upstream_hostport}
+			header_down X-Ab-Slot A
+		}
+	}
+}

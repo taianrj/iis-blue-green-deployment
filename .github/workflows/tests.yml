@@ -1,0 +1,24 @@
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download Caddy and check its hash
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $folder = "$env:RUNNER_TEMP\caddy"
+          Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/caddyserver/caddy/releases/download/v2.11.9/caddy_2.11.9_windows_amd64.zip' -OutFile "$env:RUNNER_TEMP\caddy.zip"
+          Expand-Archive "$env:RUNNER_TEMP\caddy.zip" $folder
+          if ((Get-FileHash "$folder\caddy.exe").Hash -ne '2622E239C79DF700B0EB92CBD950D1EDEE365E155A7859F358F0E55F002DF591') { throw 'Unexpected Caddy hash.' }
+      - name: Test with Caddy (and IIS Express, if the image has it)
+        shell: powershell
+        run: .\tests\Run-Tests.ps1 -Caddy "$env:RUNNER_TEMP\caddy\caddy.exe"
+      - name: Test with the Node.js stand-ins
+        shell: powershell
+        run: .\tests\Run-Tests.ps1 -StandIns

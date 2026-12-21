@@ -1,8 +1,11 @@
-﻿'use strict';
+'use strict';
 const http = require('node:http');
 const assert = require('node:assert/strict');
 const { once } = require('node:events');
 const { setTimeout: wait } = require('node:timers/promises');
+
+// The whole idea in one file: two versions, one selector, a switch under load and an automatic return.
+const say = text => console.log('  ' + text);
 
 async function demo() {
   const servers = [];
@@ -60,22 +63,29 @@ async function demo() {
         throw error;
       }
     }
+    console.log('Version A is live. Version B is being warmed up.');
     const slow = get(front, '/slow');
     await Promise.race([inFlight, slow]);
     const clients = Promise.all(Array.from({length: 20}, async () => {
       for (let i = 0; i < 10; i++) assert.match(await get(front), /^[AB]$/);
     }));
+    say('A long request started on A and 20 visitors are browsing.');
     await publish('B');
     assert.equal(await get(front), 'B');
+    say('Traffic moved to B. The long request is still open on A.');
     release();
     assert.equal(await slow, 'A');
+    say('The long request finished on A, where it started.');
     await publish('A');
+    say('Rollback: traffic is on A again.');
     await assert.rejects(publish('B', true), {code: 'ERR_ASSERTION'});
     assert.equal(active, 'A');
+    say('B was published with a defect. The check failed and traffic returned to A.');
     await assert.rejects(publish('B'), {code: 'ERR_ASSERTION'});
     assert.equal(await get(front), 'A');
+    say('A new attempt with the same defect was refused before the switch.');
     await clients;
-    console.log('OK. 200 leituras concorrentes, resposta longa, troca, retorno, falha e bloqueio antes da troca.');
+    console.log('OK. 200 requests during the switches, and none of them failed.');
   } finally {
     release();
     for (const s of servers) { s.close(); s.closeAllConnections(); }

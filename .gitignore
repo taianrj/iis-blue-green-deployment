@@ -1,0 +1,13 @@
+# Real configuration and secrets never belong here
+ab.config.json
+*.pub
+*.pfx
+*.pem
+*.key
+seal.txt
+
+# Local binaries and packages
+caddy.exe
+*.zip
+
+.vs/

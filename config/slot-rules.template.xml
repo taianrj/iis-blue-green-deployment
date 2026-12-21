@@ -1,0 +1,33 @@
+<!-- A/B: lets IIS warm the application up after a restart. -->
+<rule name="AbAllowIisWarmup" stopProcessing="true">
+  <match url="^(|@@WARMUP_REGEX@@)$" />
+  <conditions>
+    <add input="{REMOTE_ADDR}" pattern="^(127\.0\.0\.1|::1)$" />
+    <add input="{HTTP_USER_AGENT}" pattern="^IIS Application Initialization (Warmup|Preload)$" ignoreCase="false" />
+    <add input="{HTTP_X_AB_SEAL}" pattern="^$" />
+  </conditions>
+  <action type="None" />
+</rule>
+<!-- A/B: only the entry knows the seal. Any other local program gets a 404. -->
+<rule name="AbDenyDirectAccess" stopProcessing="true">
+  <match url=".*" />
+  <conditions>
+    <add input="{HTTP_X_AB_SEAL}" pattern="^@@SEAL@@$" ignoreCase="false" negate="true" />
+  </conditions>
+  <action type="CustomResponse" statusCode="404" statusReason="Not Found" />
+</rule>
+<!-- A/B: gives back to the application the host, the protocol and the client address of the original request. -->
+<rule name="AbRestoreOriginalRequest" stopProcessing="false">
+  <match url=".*" />
+  <conditions>
+    <add input="{HTTP_X_AB_CLIENT}" pattern="^[a-fA-F0-9:.]{2,45}$" />
+  </conditions>
+  <serverVariables>
+    <set name="HTTP_HOST" value="@@HOST@@" />
+    <set name="REMOTE_ADDR" value="{HTTP_X_AB_CLIENT}" />
+    <set name="HTTPS" value="on" />
+    <set name="SERVER_PORT" value="443" />
+    <set name="SERVER_PORT_SECURE" value="1" />
+  </serverVariables>
+  <action type="None" />
+</rule>

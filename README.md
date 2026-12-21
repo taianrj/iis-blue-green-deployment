@@ -1,61 +1,116 @@
-# Publicação A/B em um único servidor IIS
+# Blue/Green Deployment on a Single IIS Server
 
-Uma aplicação ASP.NET Framework pode demorar para iniciar depois de trocar a DLL. Em vez de copiar arquivos sobre a aplicação que está atendendo, mantenha duas cópias independentes e aqueça a próxima antes de enviar tráfego a ela. A economia vem de compartilhar o servidor. A contrapartida é precisar de memória e CPU para as duas versões ao mesmo tempo. Uma pane na máquina ainda derruba ambas.
+**English** · [Português (Brasil)](README.pt-BR.md)
 
-## Teste em dois minutos
+Deploy new versions of an ASP.NET application on IIS in the middle of the workday without kicking users off, verify the real build before anyone sees it, and roll back in seconds if anything goes wrong. All on the **same Windows Server**, with **no second machine, no paid load balancer, and no containers**.
 
-Use Node.js 22 ou posterior e execute `node demo.js`. O exemplo abre três portas aleatórias em 127.0.0.1 e fecha tudo ao terminar. Não há dependências externas. O teste falha com código diferente de zero se uma das verificações falhar.
+## How the architecture works in 30 seconds
 
-1. Uma resposta longa começa em A e fica aguardando.
-2. Vinte clientes fazem dez leituras cada um. B é aquecida e recebe novas conexões.
-3. A resposta antiga termina em A. O seletor volta a A.
-4. A próxima tentativa de ativar B provoca um 503 apenas na sonda de saúde. O seletor retorna a A e verifica o retorno. A tentativa seguinte é bloqueada antes da troca.
+Instead of overwriting files over a live IIS site (which restarts the application pool, freezes active requests, and mixes old and new files during the copy), you run **two isolated copies** of the application side by side on the same server: **Slot A** and **Slot B**.
 
-O exemplo demonstra a escolha do destino por requisição. Usa HTTP local e um seletor em memória. Não o exponha à internet. Ele não implementa TLS, persistência, autenticação, WebSocket ou o gerenciamento de processos do IIS.
+- Your existing public IIS site becomes a thin, fixed **Entry** that keeps your domain, bindings, and TLS certificate untouched.
+- A lightweight local proxy (**Caddy**, listening only on `127.0.0.1`) checks a single marker file on every request to decide whether traffic goes to Slot A or Slot B.
+- While one slot serves live traffic, the other is updated, hash-verified, and warmed up. Once it proves healthy, flipping a single file moves new requests to it instantly while in-flight requests finish safely on the previous slot.
 
-## Arquitetura para o IIS
-
-```text
-Cliente -> HTTPS fixo no IIS -> ARR -> seletor local -> site A, pool A
-                                                    -> site B, pool B
-Agendador -> executor exclusivo -> fila
-A, B e executor -> banco e arquivos compartilhados autorizados
+```mermaid
+flowchart LR
+    U([Visitors]) -->|HTTPS| E[Fixed Entry<br/>IIS site + TLS certificate]
+    E -->|local HTTP| S{Selector<br/>Caddy on 127.0.0.1}
+    S -->|live traffic| A[Slot A<br/>version 1.4]
+    S -.->|updated & warmed up| B[Slot B<br/>version 1.5]
+    A & B --> D[(Database &<br/>shared files)]
+    J[Job runner<br/>dedicated pool] --> D
 ```
 
-| Componente | Como configurar | Verificação |
-| --- | --- | --- |
-| Entrada | Pasta dedicada, pool sem aplicação ASP.NET, certificado e vínculos fixos. Configure URL Rewrite e ARR uma vez. | Responder pelo domínio e pela origem, com SNI correto. |
-| Seletor | Escutar somente no loopback. Usar um proxy com suporte a troca sem encerrar respostas em andamento. | Identificar o destino real em uma sonda protegida. Testar a reinicialização do seletor. |
-| Sites | Dois pools e pastas distintos. Portas internas diferentes. Sem tarefas agendadas nas duas cópias web. | Aquecer cada aplicação e confirmar versão, acesso ao banco e HTML esperado. |
-| Publicador | Conta limitada, operação assinada e com validade, fila exclusiva, trava e histórico. | Recusar assinatura desconhecida, revisão antiga, repetição e caminho fora do pacote. |
-| Executor | Pool próprio, uma única instância consumindo a fila. | Conferir identidade, sinal de atividade e trabalho em curso antes e depois de cada atualização. |
+> **Origin:** This project grew out of operating a real corporate ASP.NET system in production. Every script here was rewritten from scratch to be clean and generic, and the guide documents the real-world pitfalls (IIS, URL Rewrite, ARR, background jobs, database compatibility, and PowerShell 5.1 quirks) we wish we had known on day one.
 
-### O que aprendemos na migração
+---
 
-* Trocar o vínculo HTTPS entre sites pode causar 404 mesmo após o IIS informar que iniciou. Mantenha o certificado no mesmo site. A primeira instalação das regras também pode reiniciar a aplicação. Abra uma janela para essa mudança.
-* Uma página estática não valida uma aplicação dinâmica. Um login pode retornar 200 e ainda encaminhar o usuário ao domínio errado. Valide o destino do redirecionamento, o retorno autenticado, imagens, anexos e todos os cookies. Limite as correções de cabeçalho à aplicação e ao cookie afetado.
-* Ao restaurar um arquivo, confira também a permissão de leitura do pool. Restaurar o mesmo texto com permissões diferentes pode causar 500.19.
-* Não derive o endereço externo diretamente de cabeçalhos enviados pelo cliente. Descarte os valores de encaminhamento não confiáveis na borda e preserve apenas os valores fornecidos pelos proxies conhecidos.
-* Compartilhe as chaves da aplicação de forma protegida, com algoritmos e cookies compatíveis. A primeira substituição de chaves geradas automaticamente pode exigir novo login. Sessões em memória, lotes de upload e notificações locais precisam de armazenamento compartilhado ou de um plano explícito de drenagem.
-* Uma conexão longa de notificações pode nunca deixar o contador de requisições chegar a zero. Diferencie-a de uma gravação. Não repita automaticamente um POST após timeout. Use identificadores idempotentes para operações críticas.
-* Desacople a fila do site. Ver duas versões do site saudáveis não prova que os relatórios estejam atualizados. Monitore a versão do consumidor e teste um trabalho em fila isolada.
-* Reserve espaço para base, cópias, temporários e recuperação. Meça os picos de aquecimento com carga realista. Reduza a concorrência ou adie a troca se a máquina estiver saturada.
-* Publique o painel por substituição atômica com tentativas limitadas. Um leitor mantendo o arquivo aberto pode esconder o erro original. Preserve um histórico separado e registre etapa, horário e identificador, sem cookies ou parâmetros de autenticação.
+## Try it in two minutes (zero changes to your machine)
 
-### Sequência de publicação
+Requires [Node.js 22+](https://nodejs.org). Nothing is installed or modified on your computer:
 
-1. Adquira uma trava. Registre versão e destino ativos. Recuse pacote expirado ou baseado em outra revisão. Preserve uma cópia recuperável fora da pasta que será reescrita.
-2. Monte a candidata em uma pasta inativa e valide o manifesto. Não copie segredos do computador de desenvolvimento. Verifique bibliotecas, redirecionamentos de versão, views, recursos, permissões e manuais.
-3. Execute sondas privadas protegidas. Confira conteúdo, versão, latência e acesso negado sem autorização. Passe pelo proxy com o mesmo comportamento do endereço público.
-4. Altere somente a seleção interna. Garanta que uma requisição já encaminhada termine no destino original. Evite reciclar o pool anterior enquanto houver operações.
-5. Verifique várias vezes a origem e o endereço público, evitando cache. Compare a versão esperada. Se falhar, restaure a seleção anterior, valide a recuperação e bloqueie novas ações em caso de dúvida.
-6. Registre o resultado confirmado. Controle o prazo de retenção da versão anterior. A próxima publicação pode substituir a única cópia de retorno rápido.
-7. Atualize o executor separadamente quando necessário, com fila drenada, backup e confirmação de instância única. Um rollback web não desfaz alterações de dados, mensagens enviadas ou trabalhos já processados.
+```powershell
+git clone https://github.com/taianrj/iis-deploy-ab.git
+cd iis-deploy-ab
+node demo/demo.js
+```
 
-Para o banco, publique primeiro mudanças compatíveis com as duas versões. Preencha dados novos gradualmente. Remova colunas antigas somente quando a versão anterior não precisar mais delas, inclusive no executor. Guarde arquivos enviados pelos usuários fora da árvore descartável de versões.
+Expected output:
 
-### Ensaio antes de abrir ao público
+```text
+Version A is live. Version B is being warmed up.
+  A long request started on A and 20 visitors are browsing.
+  Traffic moved to B. The long request is still open on A.
+  The long request finished on A, where it started.
+  Rollback: traffic is on A again.
+  B was published with a defect. The check failed and traffic returned to A.
+  A new attempt with the same defect was refused before the switch.
+OK. 200 requests during the switches, and none of them failed.
+```
 
-Use portas privadas e banco de teste. Bloqueie e-mails, pagamentos e integrações reais no laboratório. Teste duas compilações diferentes, quatro perfis independentes, uma operação longa, escrita reversível, login externo, imagens protegidas, reconexão de notificações e falha induzida. Meça respostas, latência, identidade da versão e erros antes, durante e depois. Teste também disco cheio, CPU alta, agente parado, interrupção antes da confirmação e reinício da máquina.
+Ready to try the **real PowerShell scripts**? Jump to the [Local Lab](docs/02-local-lab.md) to run IIS Express and Caddy on your own workstation without administrator rights.
 
-Amostras bem-sucedidas indicam o que foi observado durante o teste. Não garantem disponibilidade contínua. Mantenha um procedimento de recuperação independente do publicador.
+---
+
+## Is this approach right for your team?
+
+| Great fit when | Look for another solution when |
+| :--- | :--- |
+| You host ASP.NET Framework (or ASP.NET Core) on IIS on a single Windows Server | You need survival against hardware or OS failure (that requires a second server) |
+| Overwriting files on deploy makes users wait or lose in-progress work | The server does not have enough free RAM to keep two warm copies running |
+| You want zero-downtime deploys without adding cloud or licensing costs | You already run containers, Kubernetes, or PaaS deployment slots |
+| You want to warm up and verify the real build in production before switching | Every release requires breaking database changes that the previous version cannot tolerate |
+
+- **What it costs:** RAM and disk space for two copies of the app, plus the discipline of keeping database changes backward-compatible across two versions. IIS, URL Rewrite, ARR, and Caddy add **zero licensing cost** on an existing Windows Server.
+- **What it does not promise:** 100% uptime. Deploys stop interrupting users, but a server crash, a Windows reboot, or a destructive database migration will still cause downtime.
+
+---
+
+## Step-by-step guide
+
+Read the chapters in order the first time. Each one is short, practical, and built around a single decision or task:
+
+1. [How it works](docs/01-how-it-works.md): every moving part, the full path of a request, and why simpler shortcuts fall short.
+2. [Local lab](docs/02-local-lab.md): publish, roll back, and break versions safely on your own computer.
+3. [Prepare your application](docs/03-prepare-your-application.md): authentication keys, sessions, uploads, warm-up, and CDN headers. **Most of the real work happens here.**
+4. [Installation](docs/04-installation.md): three isolated steps where only the final one touches the public site.
+5. [Publish and roll back](docs/05-publish-and-roll-back.md): the daily workflow, what gets replaced or preserved, and what can safely ship during business hours.
+6. [Background jobs and database](docs/06-jobs-and-database.md): running a single job consumer safely and evolving the database with *expand and contract*.
+7. [Security](docs/07-security.md): least-privilege publishing, preventing secret leaks, and remote deployment options.
+8. [Troubleshooting](docs/08-troubleshooting.md): symptom, root cause, fix, and PowerShell 5.1 gotchas.
+9. [Checklists](docs/09-checklists.md): printable lists for readiness, cutover, every release, and monthly maintenance.
+
+---
+
+## What is inside this repository
+
+| Folder | What you will find |
+| :--- | :--- |
+| [`demo/`](demo/demo.js) | Self-contained demonstration of the whole concept in a single file |
+| [`lab/`](lab) | Complete local sandbox using IIS Express and Caddy with a sample web app |
+| [`scripts/`](scripts) | Server scripts: prerequisite check, installation, publish, rollback, status, and job runner update |
+| [`src/`](src) | Shared PowerShell modules powering the scripts |
+| [`config/`](config) | Sample configuration (`ab.config.sample.json`) and IIS / Caddy templates |
+| [`samples/`](samples) | Ready-to-adapt code: `WarmupController.cs`, `JobRunner.cs`, and SQL *expand/contract* scripts |
+| [`tests/`](tests) | Automated test suite covering the scripts, IIS rules, and live traffic switches |
+
+---
+
+## What was tested, and what was not
+
+The automated test suite publishes, breaks, and rolls back versions using real **IIS Express**, **URL Rewrite**, and **Caddy 2.11.9** while simulated visitors browse continuously during switches, and applies IIS configuration changes to isolated test config files:
+
+```powershell
+.\tests\Run-Tests.ps1 -Caddy C:\tools\caddy.exe
+```
+
+What the automated suite **does not** test: installing the Windows service, configuring global ARR settings, or modifying a live public IIS site. Always run the installation on a staging server first, review the scripts before executing them, and keep a verified backup.
+
+---
+
+## Contributing and license
+
+Questions, bug reports, improvements, and real-world feedback are welcome in English or Portuguese. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+Released under the [MIT License](LICENSE). Use at your own risk and test thoroughly before relying on it in production.
