@@ -338,12 +338,22 @@
   let simState = { active: 'A', verA: 'v1.4', verB: 'v1.4', nextMinor: 5, rollbackReady: false };
 
   function detectInitialLang() {
+    const params = new URLSearchParams(location.search);
+    const paramLang = (params.get('lang') || '').toLowerCase();
+    if (paramLang === 'pt' || paramLang === 'pt-br') return 'pt';
+    if (paramLang === 'en') return 'en';
     try {
       const saved = localStorage.getItem('iisbg-lang');
       if (saved === 'en' || saved === 'pt') return saved;
     } catch {}
-    const params = new URLSearchParams(location.search);
-    if (params.get('lang') === 'pt') return 'pt';
+    const browserLangs = Array.isArray(navigator.languages) && navigator.languages.length
+      ? navigator.languages
+      : [navigator.language || ''];
+    for (const code of browserLangs) {
+      const norm = String(code || '').toLowerCase();
+      if (norm.startsWith('pt')) return 'pt';
+      if (norm.startsWith('en')) return 'en';
+    }
     return 'en';
   }
 
