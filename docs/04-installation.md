@@ -20,7 +20,7 @@ flowchart LR
 
 ## Configure
 
-1. Copy the repository to the server, for example to `C:\Tools\iis-deploy-ab`.
+1. Copy the repository to the server, for example to `C:\Tools\iis-blue-green-deployment`.
 2. Create `C:\AbDeploy` and copy [`config/ab.config.sample.json`](../config/ab.config.sample.json) there as `ab.config.json`.
 3. Fill it in:
 

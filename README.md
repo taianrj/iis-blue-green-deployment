@@ -6,14 +6,14 @@
   </picture>
 
   <p>
-    <a href="https://taianrj.github.io/iis-deploy-ab/"><img src="https://img.shields.io/badge/Interactive_Guide-GitHub_Pages-0969da?style=for-the-badge&logo=githubpages&logoColor=white" alt="Interactive Guide on GitHub Pages"></a>
-    <a href="https://github.com/taianrj/iis-deploy-ab/actions/workflows/tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/taianrj/iis-deploy-ab/tests.yml?branch=main&style=for-the-badge&label=Tests" alt="Tests"></a>
+    <a href="https://taianrj.github.io/iis-blue-green-deployment/"><img src="https://img.shields.io/badge/Interactive_Guide-GitHub_Pages-0969da?style=for-the-badge&logo=githubpages&logoColor=white" alt="Interactive Guide on GitHub Pages"></a>
+    <a href="https://github.com/taianrj/iis-blue-green-deployment/actions/workflows/tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/taianrj/iis-blue-green-deployment/tests.yml?branch=main&style=for-the-badge&label=Tests" alt="Tests"></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-1a7f37?style=for-the-badge" alt="MIT License"></a>
     <img src="https://img.shields.io/badge/IIS-Windows_Server-59636e?style=for-the-badge" alt="IIS on Windows Server">
   </p>
 
   <p>
-    <strong>English</strong> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="https://taianrj.github.io/iis-deploy-ab/">Interactive Site &amp; Simulator</a>
+    <strong>English</strong> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="https://taianrj.github.io/iis-blue-green-deployment/">Interactive Site &amp; Simulator</a>
   </p>
 </div>
 
@@ -48,8 +48,8 @@ flowchart LR
 Requires [Node.js 22+](https://nodejs.org). Nothing is installed or modified on your computer:
 
 ```powershell
-git clone https://github.com/taianrj/iis-deploy-ab.git
-cd iis-deploy-ab
+git clone https://github.com/taianrj/iis-blue-green-deployment.git
+cd iis-blue-green-deployment
 node demo/demo.js
 ```
 

@@ -2,7 +2,7 @@
   'use strict';
 
   const CONTENT = window.SITE_CONTENT || { docs: [], samples: [] };
-  const REPO_URL = 'https://github.com/taianrj/iis-deploy-ab';
+  const REPO_URL = 'https://github.com/taianrj/iis-blue-green-deployment';
 
   const UI = {
     en: {
