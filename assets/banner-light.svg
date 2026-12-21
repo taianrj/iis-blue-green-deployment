@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Blue/Green Deployment on a Single IIS Server">
+  <defs>
+    <linearGradient id="bgL" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fbff"/>
+      <stop offset="55%" stop-color="#eef5ff"/>
+      <stop offset="100%" stop-color="#f0fdf4"/>
+    </linearGradient>
+    <linearGradient id="accentL" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0969da"/>
+      <stop offset="100%" stop-color="#1a7f37"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="300" rx="18" fill="url(#bgL)" stroke="#d0d7de" stroke-width="2"/>
+  <rect x="48" y="42" width="236" height="28" rx="14" fill="#ddf4ff" stroke="#80ccff"/>
+  <text x="166" y="61" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0550ae">WINDOWS SERVER · IIS · ZERO EXTRA COST</text>
+  <text x="48" y="132" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="800" fill="#1f2328">IIS Blue-Green Deployment</text>
+  <text x="48" y="172" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="500" fill="#424a53">Zero-downtime ASP.NET releases on a single Windows Server.</text>
+  <text x="48" y="204" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#59636e">Two isolated slots, real warm-up verification, and instant rollback.</text>
+  <rect x="48" y="232" width="146" height="6" rx="3" fill="url(#accentL)"/>
+  <!-- Visual mini diagram -->
+  <g transform="translate(705, 48)">
+    <rect x="0" y="76" width="110" height="52" rx="10" fill="#ffffff" stroke="#0969da" stroke-width="2"/>
+    <text x="55" y="99" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#1f2328">IIS Entry</text>
+    <text x="55" y="117" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#59636e">Fixed HTTPS</text>
+    <line x1="110" y1="102" x2="152" y2="102" stroke="#0969da" stroke-width="2.2"/>
+    <polygon points="152,96 164,102 152,108" fill="#0969da"/>
+    <polygon points="222,58 278,102 222,146 166,102" fill="#fff8c5" stroke="#d4a72c" stroke-width="2"/>
+    <text x="222" y="99" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#4d2d00">Caddy</text>
+    <text x="222" y="116" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#7d4e00">Selector</text>
+    <path d="M276,92 L328,56" stroke="#1a7f37" stroke-width="2.5" fill="none"/>
+    <polygon points="323,51 336,51 330,62" fill="#1a7f37"/>
+    <path d="M276,112 L328,148" stroke="#8c959f" stroke-width="2" stroke-dasharray="5,4" fill="none"/>
+    <polygon points="330,142 336,153 323,153" fill="#8c959f"/>
+    <rect x="338" y="18" width="114" height="60" rx="10" fill="#dafbe1" stroke="#1a7f37" stroke-width="2.2"/>
+    <text x="395" y="45" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#116329">Slot A</text>
+    <text x="395" y="65" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1a7f37">Live · v1.4</text>
+    <rect x="338" y="126" width="114" height="60" rx="10" fill="#ffffff" stroke="#0969da" stroke-width="1.8"/>
+    <text x="395" y="153" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0550ae">Slot B</text>
+    <text x="395" y="173" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#59636e">Warm · v1.5</text>
+  </g>
+</svg>

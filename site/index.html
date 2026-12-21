@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IIS Blue-Green Deployment · Zero-Downtime ASP.NET Releases on a Single Windows Server</title>
+  <meta name="description" content="Deploy ASP.NET applications on IIS with zero downtime, real warm-up checks, and instant rollback on a single Windows Server without extra infrastructure cost.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="content.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="brand" id="brand-link">
+        <img src="favicon.svg" alt="" width="28" height="28">
+        <span id="brand-name">IIS Blue-Green Deployment</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <button type="button" class="nav-link active" id="tab-home" data-view="home">Home</button>
+        <button type="button" class="nav-link" id="tab-docs" data-view="docs">Guide</button>
+        <button type="button" class="nav-link" id="tab-samples" data-view="samples">Code Samples</button>
+        <a class="nav-link ext" href="https://github.com/taianrj/iis-deploy-ab" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" id="lang-en" class="active">EN</button>
+          <button type="button" id="lang-pt">PT-BR</button>
+        </div>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle theme" title="Toggle theme">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== LANDING VIEW ==================== -->
+  <div id="view-home" class="view">
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <span class="pill" id="hero-pill">Windows Server · IIS · Zero Extra Cost</span>
+          <h1 id="hero-title">Deploy on IIS during business hours without kicking users off.</h1>
+          <p class="hero-sub" id="hero-sub">Run two isolated copies of your ASP.NET app side by side on the same Windows Server, warm up and verify the real build before anyone sees it, and roll back in seconds.</p>
+          <div class="hero-cta">
+            <button type="button" class="btn primary" id="cta-guide">Read the 9-chapter guide</button>
+            <button type="button" class="btn" id="cta-demo">Try the 2-minute demo</button>
+            <a class="btn ghost" id="cta-github" href="https://github.com/taianrj/iis-deploy-ab" target="_blank" rel="noopener">View on GitHub</a>
+          </div>
+          <div class="hero-stats" id="hero-stats"></div>
+        </div>
+
+        <div class="sim-card" aria-label="Interactive Blue/Green Simulator">
+          <div class="sim-header">
+            <div>
+              <strong id="sim-title">Interactive Switch Simulator</strong>
+              <span class="sim-badge" id="sim-marker">state/active-B: absent</span>
+            </div>
+            <div class="sim-live"><span class="dot"></span><span id="sim-live-label">Slot A live · v1.4</span></div>
+          </div>
+
+          <div class="sim-stage">
+            <div class="sim-node entry">
+              <strong id="sim-entry-name">Fixed Entry</strong>
+              <small>IIS · HTTPS :443</small>
+            </div>
+            <div class="sim-wire"><span class="packet p1"></span></div>
+            <div class="sim-node selector">
+              <strong id="sim-sel-name">Selector</strong>
+              <small>Caddy · 127.0.0.1</small>
+            </div>
+            <div class="sim-branches">
+              <div class="sim-slot active" id="sim-slot-a">
+                <div class="slot-top">
+                  <strong>Slot A</strong>
+                  <span class="slot-ver" id="sim-ver-a">v1.4</span>
+                </div>
+                <span class="slot-state" id="sim-state-a">Serving live traffic</span>
+                <div class="slot-bar"><span id="sim-bar-a" style="width:100%"></span></div>
+              </div>
+              <div class="sim-slot" id="sim-slot-b">
+                <div class="slot-top">
+                  <strong>Slot B</strong>
+                  <span class="slot-ver" id="sim-ver-b">v1.4</span>
+                </div>
+                <span class="slot-state" id="sim-state-b">Standby (ready)</span>
+                <div class="slot-bar"><span id="sim-bar-b" style="width:0%"></span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-log" id="sim-log" role="status" aria-live="polite">
+            Traffic is on Slot A (v1.4). Click "Publish next version" to watch the zero-downtime switch.
+          </div>
+
+          <div class="sim-controls">
+            <button type="button" class="btn primary sm" id="sim-publish">Publish next version</button>
+            <button type="button" class="btn sm" id="sim-rollback">Instant rollback</button>
+            <button type="button" class="btn warn sm" id="sim-defect">Simulate broken build</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="pillars-title">Built for real Windows Server teams</h2>
+          <p id="pillars-sub">Born from a corporate ASP.NET system in production, rewritten cleanly so any team can adopt it safely.</p>
+        </div>
+        <div class="pillars-grid" id="pillars-grid"></div>
+      </div>
+    </section>
+
+    <section class="section alt" id="demo-section">
+      <div class="container">
+        <div class="demo-box">
+          <div>
+            <h2 id="demo-title">See it working in two minutes</h2>
+            <p id="demo-sub">Requires Node.js 22+. Nothing is installed or changed on your machine.</p>
+            <div class="code-wrap">
+              <div class="code-head"><span>powershell</span><button type="button" class="copy-btn" id="copy-demo">Copy</button></div>
+              <pre><code id="demo-cmd">git clone https://github.com/taianrj/iis-deploy-ab.git
+cd iis-deploy-ab
+node demo/demo.js</code></pre>
+            </div>
+            <button type="button" class="btn" id="open-lab-btn">Then try the real IIS Express + Caddy lab →</button>
+          </div>
+          <div class="terminal">
+            <div class="term-bar"><i></i><i></i><i></i><span>demo/demo.js</span></div>
+            <pre>Version A is live. Version B is being warmed up.
+  A long request started on A and 20 visitors are browsing.
+  Traffic moved to B. The long request is still open on A.
+  The long request finished on A, where it started.
+  Rollback: traffic is on A again.
+  B was published with a defect. The check failed and traffic returned to A.
+  A new attempt with the same defect was refused before the switch.
+OK. 200 requests during the switches, and none of them failed.</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="chapters-title">The complete 9-chapter guide</h2>
+          <p id="chapters-sub">Short, practical chapters covering everything from local practice to security, Hangfire, SQL Server, and troubleshooting.</p>
+        </div>
+        <div class="chapters-grid" id="chapters-grid"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== DOCS VIEW ==================== -->
+  <div id="view-docs" class="view hidden">
+    <div class="docs-layout">
+      <aside class="sidebar">
+        <div class="search-box">
+          <input type="search" id="docs-search" placeholder="Search guide…" aria-label="Search guide">
+        </div>
+        <div id="search-results" class="search-results hidden"></div>
+        <div id="sidebar-nav">
+          <div class="sidebar-group-title" id="grp-overview">Overview</div>
+          <div id="nav-overview"></div>
+          <div class="sidebar-group-title" id="grp-guide">Guide (9 chapters)</div>
+          <div id="nav-guide"></div>
+          <div class="sidebar-group-title" id="grp-extra">Project</div>
+          <div id="nav-extra"></div>
+        </div>
+      </aside>
+      <main class="docs-main">
+        <article class="doc-card">
+          <div class="doc-meta">
+            <span id="doc-filepath"></span>
+            <a id="doc-github-link" href="https://github.com/taianrj/iis-deploy-ab" target="_blank" rel="noopener">View source on GitHub ↗</a>
+          </div>
+          <div id="doc-content" class="prose"></div>
+          <div id="doc-pager" class="pager"></div>
+        </article>
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== SAMPLES VIEW ==================== -->
+  <div id="view-samples" class="view hidden">
+    <div class="container samples-wrap">
+      <div class="section-head">
+        <h2 id="samples-title">Ready-to-adapt code samples & configuration</h2>
+        <p id="samples-sub">Every file below comes straight from the repository so you can review and copy it into your own ASP.NET project.</p>
+      </div>
+      <div id="samples-list"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong id="footer-brand">IIS Blue-Green Deployment</strong> · <a href="https://github.com/taianrj/iis-deploy-ab" target="_blank" rel="noopener">taianrj/iis-deploy-ab</a></span>
+      <span id="footer-note">MIT License · Built for Windows Server & IIS teams</span>
+    </div>
+  </footer>
+</body>
+</html>

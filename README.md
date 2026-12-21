@@ -1,6 +1,23 @@
-# Blue/Green Deployment on a Single IIS Server
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
+    <img alt="IIS Blue-Green Deployment on a Single Windows Server" src="assets/banner-light.svg" width="100%">
+  </picture>
 
-**English** · [Português (Brasil)](README.pt-BR.md)
+  <p>
+    <a href="https://taianrj.github.io/iis-deploy-ab/"><img src="https://img.shields.io/badge/Interactive_Guide-GitHub_Pages-0969da?style=for-the-badge&logo=githubpages&logoColor=white" alt="Interactive Guide on GitHub Pages"></a>
+    <a href="https://github.com/taianrj/iis-deploy-ab/actions/workflows/tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/taianrj/iis-deploy-ab/tests.yml?branch=main&style=for-the-badge&label=Tests" alt="Tests"></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-1a7f37?style=for-the-badge" alt="MIT License"></a>
+    <img src="https://img.shields.io/badge/IIS-Windows_Server-59636e?style=for-the-badge" alt="IIS on Windows Server">
+  </p>
+
+  <p>
+    <strong>English</strong> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="https://taianrj.github.io/iis-deploy-ab/">Interactive Site &amp; Simulator</a>
+  </p>
+</div>
+
+# Blue/Green Deployment on a Single IIS Server
 
 Deploy new versions of an ASP.NET application on IIS in the middle of the workday without kicking users off, verify the real build before anyone sees it, and roll back in seconds if anything goes wrong. All on the **same Windows Server**, with **no second machine, no paid load balancer, and no containers**.
 

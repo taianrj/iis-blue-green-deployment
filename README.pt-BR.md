@@ -1,6 +1,23 @@
-# Publicação Blue/Green em um Único Servidor IIS
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
+    <img alt="Publicação Blue/Green em um Único Servidor IIS" src="assets/banner-light.svg" width="100%">
+  </picture>
 
-[English](README.md) · **Português (Brasil)**
+  <p>
+    <a href="https://taianrj.github.io/iis-deploy-ab/?lang=pt"><img src="https://img.shields.io/badge/Guia_Interativo-GitHub_Pages-0969da?style=for-the-badge&logo=githubpages&logoColor=white" alt="Guia Interativo no GitHub Pages"></a>
+    <a href="https://github.com/taianrj/iis-deploy-ab/actions/workflows/tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/taianrj/iis-deploy-ab/tests.yml?branch=main&style=for-the-badge&label=Testes" alt="Testes"></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/Licen%C3%A7a-MIT-1a7f37?style=for-the-badge" alt="Licença MIT"></a>
+    <img src="https://img.shields.io/badge/IIS-Windows_Server-59636e?style=for-the-badge" alt="IIS em Windows Server">
+  </p>
+
+  <p>
+    <a href="README.md">English</a> · <strong>Português (Brasil)</strong> · <a href="https://taianrj.github.io/iis-deploy-ab/?lang=pt">Site Interativo e Simulador</a>
+  </p>
+</div>
+
+# Publicação Blue/Green em um Único Servidor IIS
 
 Publique novas versões de uma aplicação ASP.NET no IIS durante o horário comercial sem derrubar os usuários conectados, valide a compilação real antes que qualquer pessoa a veja e reverta em segundos se algo sair errado. Tudo no **mesmo Windows Server**, sem **segundo servidor, sem balanceador pago e sem contêineres**.
 

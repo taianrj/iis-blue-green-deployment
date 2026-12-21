@@ -6,8 +6,9 @@ ab.config.json
 *.key
 seal.txt
 
-# Local binaries and packages
+# Local binaries, packages, and generated site output
 caddy.exe
 *.zip
+site/dist/
 
 .vs/
