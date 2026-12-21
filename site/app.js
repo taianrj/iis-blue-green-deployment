@@ -26,6 +26,7 @@
       ],
       demoTitle: 'Run the local demo in two minutes',
       demoSub: 'Requires Node.js 22+. Nothing is installed or changed on your machine.',
+      demoOutLabel: 'Expected output · demo/demo.js',
       openLab: 'Next: run the real IIS Express + Caddy lab →',
       chaptersTitle: 'Guide chapters',
       chaptersSub: 'Read in order the first time. Each chapter covers one concrete step from local testing to production checklists.',
@@ -71,6 +72,7 @@
       ],
       demoTitle: 'Teste local em dois minutos',
       demoSub: 'Requer Node.js 22+. Nada é instalado nem modificado no seu computador.',
+      demoOutLabel: 'Saída esperada · demo/demo.js',
       openLab: 'Próximo passo: laboratório real com IIS Express e Caddy →',
       chaptersTitle: 'Capítulos do guia',
       chaptersSub: 'Leia na ordem na primeira vez. Cada capítulo cobre uma etapa prática, do teste local às listas de verificação em produção.',
@@ -504,6 +506,7 @@
 
     document.getElementById('demo-title').textContent = t.demoTitle;
     document.getElementById('demo-sub').textContent = t.demoSub;
+    document.getElementById('demo-out-label').textContent = t.demoOutLabel;
     document.getElementById('copy-demo').textContent = t.copy;
     document.getElementById('open-lab-btn').textContent = t.openLab;
 

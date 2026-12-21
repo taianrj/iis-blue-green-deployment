@@ -129,27 +129,26 @@
             <h2 id="demo-title">Run the local demo in two minutes</h2>
             <p id="demo-sub">Requires Node.js 22+. Nothing is installed or changed on your machine.</p>
           </div>
-          <div class="demo-box">
-            <div class="demo-copy">
-              <div class="code-wrap">
-                <div class="code-head"><span>PowerShell</span><button type="button" class="copy-btn" id="copy-demo">Copy</button></div>
-                <pre><code id="demo-cmd">git clone https://github.com/taianrj/iis-blue-green-deployment.git
+          <div class="demo-panel">
+            <div class="demo-panel-head">
+              <span>PowerShell</span>
+              <button type="button" class="copy-btn" id="copy-demo">Copy</button>
+            </div>
+            <pre class="demo-cmd-pre"><code id="demo-cmd">git clone https://github.com/taianrj/iis-blue-green-deployment.git
 cd iis-blue-green-deployment
 node demo/demo.js</code></pre>
-              </div>
-              <button type="button" class="btn subtle" id="open-lab-btn">Next: run the real IIS Express + Caddy lab →</button>
-            </div>
-            <div class="terminal">
-              <div class="term-bar"><span>demo/demo.js</span></div>
-              <pre>Version A is live. Version B is being warmed up.
+            <div class="demo-out-label" id="demo-out-label">Expected output · demo/demo.js</div>
+            <pre class="demo-out-pre">Version A is live. Version B is being warmed up.
   A long request started on A and 20 visitors are browsing.
   Traffic moved to B. The long request is still open on A.
   The long request finished on A, where it started.
   Rollback: traffic is on A again.
   B was published with a defect. The check failed and traffic returned to A.
   A new attempt with the same defect was refused before the switch.
-OK. 200 requests during the switches, and none of them failed.</pre>
-            </div>
+<span class="demo-ok">OK. 200 requests during the switches, and none of them failed.</span></pre>
+          </div>
+          <div class="demo-next">
+            <button type="button" class="btn subtle" id="open-lab-btn">Next: run the real IIS Express + Caddy lab →</button>
           </div>
         </section>
 

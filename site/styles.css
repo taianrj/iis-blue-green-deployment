@@ -596,18 +596,9 @@ html[data-theme="dark"] .segmented button.active {
   color: var(--muted);
 }
 
-/* Local Demo Block (calm engineering tone, no marketing banner) */
-.demo-box {
-  display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  gap: 28px;
-  align-items: start;
-}
-
-.demo-copy .code-wrap { margin-top: 0; }
-
-.terminal {
-  border-radius: 10px;
+/* Unified Local Demo Panel (full-width, zero horizontal clipping on desktop) */
+.demo-panel {
+  border-radius: 12px;
   overflow: hidden;
   background: #0d1524;
   border: 1px solid #24334d;
@@ -616,22 +607,55 @@ html[data-theme="dark"] .segmented button.active {
   --scroll-thumb-hover: #3e557d;
   color-scheme: dark;
 }
-.term-bar {
-  padding: 8px 14px;
+.demo-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 18px;
   background: #131f35;
   border-bottom: 1px solid #24334d;
+  font-family: var(--font-mono);
   font-size: var(--text-sm);
   color: #94a3b8;
-  font-family: var(--font-mono);
 }
-.terminal pre {
+.demo-panel .copy-btn {
+  background: #182742;
+  border-color: #2d4268;
+  color: #e2e8f0;
+}
+.demo-panel .copy-btn:hover {
+  border-color: #528bff;
+  color: #ffffff;
+}
+.demo-cmd-pre,
+.demo-out-pre {
   margin: 0;
-  padding: 15px 16px;
+  padding: 16px 20px;
   overflow-x: auto;
   font-family: var(--font-mono);
   font-size: var(--text-sm);
-  line-height: 1.55;
+  line-height: 1.65;
+}
+.demo-cmd-pre { color: #f8fafc; }
+.demo-out-label {
+  padding: 9px 20px;
+  border-top: 1px solid #1e2d48;
+  border-bottom: 1px solid #1e2d48;
+  background: #0a111f;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: #94a3b8;
+}
+.demo-out-pre {
+  background: #09101c;
   color: #cbd5e1;
+}
+.demo-ok {
+  color: #34d399;
+  font-weight: 600;
+}
+.demo-next {
+  margin-top: 16px;
 }
 
 /* Key Design Properties (hairline 2x2 technical reference grid) */
@@ -917,7 +941,6 @@ th { font-weight: 600; color: var(--text); border-bottom-width: 2px; }
   }
   .sim-fork { display: none; }
   .packet { display: none; }
-  .demo-box { grid-template-columns: 1fr; }
   .docs-layout { grid-template-columns: 1fr; }
   .sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--border-soft); }
   .docs-main { padding: 24px 20px 56px; }
