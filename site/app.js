@@ -521,7 +521,7 @@
     updateSimUI();
   }
 
-  function updateSimUI(customLog) {
+  function updateSimUI(customLog, tone = 'info') {
     const isPt = lang === 'pt';
     const isB = simState.active === 'B';
     const activeVer = isB ? simState.verB : simState.verA;
@@ -545,7 +545,9 @@
     document.getElementById('sim-live-label').textContent = (isPt ? 'Lado ' : 'Slot ') + simState.active + (isPt ? ' ativo · ' : ' active · ') + activeVer;
     document.getElementById('sim-rollback').disabled = simBusy || !simState.rollbackReady;
     document.getElementById('sim-publish').disabled = simBusy;
-    document.getElementById('sim-log').textContent = customLog || (isPt
+    const logEl = document.getElementById('sim-log');
+    logEl.dataset.tone = tone;
+    logEl.textContent = customLog || (isPt
       ? `O tráfego está no Lado ${simState.active} (${activeVer}). Escolha o cenário e clique em publicar para acompanhar a troca.`
       : `Traffic is on Slot ${simState.active} (${activeVer}). Choose a release mode and publish to watch the switch.`);
   }
@@ -579,6 +581,7 @@
     verEl.textContent = nextVer;
     stateEl.textContent = isPt ? 'Copiando arquivos e aquecendo /warmup…' : 'Copying files & warming up /warmup…';
     barEl.style.width = '55%';
+    logEl.dataset.tone = 'warn';
     logEl.textContent = isPt
       ? `Preparando Lado ${target} (${nextVer}) sem interromper quem está no Lado ${simState.active}…`
       : `Preparing Slot ${target} (${nextVer}) while visitors stay undisturbed on Slot ${simState.active}…`;
@@ -591,6 +594,7 @@
         simState.rollbackReady = false;
         if (target === 'A') simState.verA = nextVer; else simState.verB = nextVer;
         simBusy = false;
+        logEl.dataset.tone = 'err';
         logEl.textContent = isPt
           ? `Publicação recusada antes da troca! Nenhum usuário saiu do Lado ${simState.active}.`
           : `Release refused before switching! Zero users ever left Slot ${simState.active}.`;
@@ -605,7 +609,7 @@
       simBusy = false;
       updateSimUI(isPt
         ? `Troca instantânea concluída para o Lado ${target} (${nextVer}). Requisições antigas terminaram no outro lado sem erros.`
-        : `Instant switch complete to Slot ${target} (${nextVer}). In-flight requests finished safely on the previous slot.`);
+        : `Instant switch complete to Slot ${target} (${nextVer}). In-flight requests finished safely on the previous slot.`, 'ok');
     }, 950);
   }
 
@@ -616,7 +620,7 @@
     const ver = simState.active === 'A' ? simState.verA : simState.verB;
     updateSimUI(isPt
       ? `Reversão concluída em menos de 1 segundo: tráfego de volta ao Lado ${simState.active} (${ver}).`
-      : `Rollback finished in under 1 second: traffic is back on Slot ${simState.active} (${ver}).`);
+      : `Rollback finished in under 1 second: traffic is back on Slot ${simState.active} (${ver}).`, 'ok');
   }
 
   function renderDocs() {
