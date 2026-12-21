@@ -130,6 +130,6 @@ O que a suíte automatizada **não** testa: instalar o serviço do Windows, conf
 
 ## Como contribuir e licença
 
-Dúvidas, relatos de problemas, melhorias e experiências reais são bem-vindos em português ou inglês. Veja [CONTRIBUTING.md](CONTRIBUTING.md).
+Dúvidas, relatos de problemas, melhorias e experiências reais são bem-vindos em português ou inglês. Veja [CONTRIBUTING.pt-BR.md](CONTRIBUTING.pt-BR.md).
 
 Distribuído sob a [Licença MIT](LICENSE). Use por sua conta e risco e teste cuidadosamente antes de adotar em produção.

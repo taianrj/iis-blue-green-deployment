@@ -23,7 +23,7 @@ function stripTopBannerHtml(md) {
 }
 
 const docsSpec = [
-  { id: 'readme', group: 'overview', tag: 'README', fileEn: 'README.md', filePt: 'README.pt-BR.md',
+  { id: 'readme', group: 'overview', tag: '', fileEn: 'README.md', filePt: 'README.pt-BR.md',
     titleEn: 'Overview', titlePt: 'Visão geral', diagrams: ['arch'], stripHtml: true },
   { id: '01', group: 'guide', tag: '01', fileEn: 'docs/01-how-it-works.md', filePt: 'docs/pt-BR/01-como-funciona.md',
     titleEn: '1. How it works', titlePt: '1. Como funciona', diagrams: ['seq', 'pubflow'] },
@@ -43,7 +43,7 @@ const docsSpec = [
     titleEn: '8. Troubleshooting', titlePt: '8. Solução de problemas', diagrams: [] },
   { id: '09', group: 'guide', tag: '09', fileEn: 'docs/09-checklists.md', filePt: 'docs/pt-BR/09-listas-de-verificacao.md',
     titleEn: '9. Checklists', titlePt: '9. Listas de verificação', diagrams: [] },
-  { id: 'contributing', group: 'extra', tag: 'MD', fileEn: 'CONTRIBUTING.md', filePt: 'CONTRIBUTING.md',
+  { id: 'contributing', group: 'extra', tag: '', fileEn: 'CONTRIBUTING.md', filePt: 'CONTRIBUTING.pt-BR.md',
     titleEn: 'Contributing', titlePt: 'Contribuir', diagrams: [] }
 ];
 
@@ -72,7 +72,7 @@ const docs = docsSpec.map(spec => {
 const samples = [
   { id: 'config', titleEn: 'Sample configuration', titlePt: 'Configuração de exemplo', path: 'config/ab.config.sample.json', lang: 'json', code: readText('config/ab.config.sample.json') },
   { id: 'warmup', titleEn: 'Warm-up controller (ASP.NET)', titlePt: 'Página de aquecimento (ASP.NET)', path: 'samples/aspnet-framework/WarmupController.cs', lang: 'csharp', code: readText('samples/aspnet-framework/WarmupController.cs') },
-  { id: 'jobs', titleEn: 'Job runner fail-safe (Hangfire)', titlePt: 'Executor de tarefas fail-safe (Hangfire)', path: 'samples/aspnet-framework/JobRunner.cs', lang: 'csharp', code: readText('samples/aspnet-framework/JobRunner.cs') },
+  { id: 'jobs', titleEn: 'Job runner fail-safe (Hangfire)', titlePt: 'Executor de tarefas com proteção contra duplicidade (Hangfire)', path: 'samples/aspnet-framework/JobRunner.cs', lang: 'csharp', code: readText('samples/aspnet-framework/JobRunner.cs') },
   { id: 'sql1', titleEn: 'SQL 1: Expand', titlePt: 'SQL 1: Expandir', path: 'samples/sql/01-expand.sql', lang: 'sql', code: readText('samples/sql/01-expand.sql') },
   { id: 'sql2', titleEn: 'SQL 2: Backfill', titlePt: 'SQL 2: Preencher em lotes', path: 'samples/sql/02-backfill.sql', lang: 'sql', code: readText('samples/sql/02-backfill.sql') },
   { id: 'sql3', titleEn: 'SQL 3: Contract', titlePt: 'SQL 3: Contrair', path: 'samples/sql/03-contract.sql', lang: 'sql', code: readText('samples/sql/03-contract.sql') }

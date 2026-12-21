@@ -8,32 +8,27 @@
     en: {
       brandName: 'IIS Blue-Green Deployment',
       pageTitle: 'IIS Blue-Green Deployment · Zero-Downtime ASP.NET Releases on a Single Windows Server',
-      navHome: 'Home', navDocs: 'Guide', navSamples: 'Code Samples',
-      heroPill: 'Windows Server · IIS · Zero Extra Cost',
-      heroTitle: 'Deploy on IIS during business hours without kicking users off.',
-      heroSub: 'Run two isolated copies of your ASP.NET app side by side on the same Windows Server, warm up and verify the real build before anyone sees it, and roll back in seconds.',
-      ctaGuide: 'Read the 9-chapter guide', ctaDemo: 'Try the 2-minute demo', ctaGithub: 'View on GitHub',
-      stats: [
-        ['1 server', 'No second VM or paid load balancer'],
-        ['< 1 sec', 'Traffic switch via single marker file'],
-        ['14 suites', 'Tested with IIS Express & Caddy']
-      ],
-      simTitle: 'Interactive Switch Simulator',
-      simEntry: 'Fixed Entry', simSel: 'Selector',
-      simPub: 'Publish next version', simRoll: 'Instant rollback', simDef: 'Simulate broken build',
-      pillarsTitle: 'Built for real Windows Server teams',
-      pillarsSub: 'Born from a corporate ASP.NET system in production, rewritten cleanly so any team can adopt it safely.',
+      navHome: 'Home', navDocs: 'Guide', navSamples: 'Code samples',
+      heroTitle: 'Blue/Green deployment on a single IIS server',
+      heroSub: 'Practical guide, PowerShell scripts, and local lab to publish ASP.NET releases during business hours without dropping users, using IIS, URL Rewrite, ARR, and Caddy on the same Windows Server.',
+      ctaGuide: 'Start with chapter 1 →',
+      simTitle: 'Interactive A/B switch diagram',
+      simEntry: 'Fixed entry', simSel: 'Selector',
+      simModeHealthy: 'Healthy build', simModeBroken: 'Broken build',
+      simPub: 'Publish next version', simRoll: 'Roll back',
+      pillarsTitle: 'Key design properties',
+      pillarsSub: 'Extracted from running a real corporate ASP.NET system in production and rewritten into generic scripts.',
       pillars: [
-        ['01', 'Zero-downtime switches', 'In-flight requests finish safely on the previous slot while new visitors land immediately on the warmed-up release.'],
-        ['02', 'Same server, zero license cost', 'Uses IIS, URL Rewrite, ARR, and Caddy on the Windows Server you already pay for. No containers required.'],
-        ['03', 'Automatic safety net', 'Verifies every file hash, warms up the inactive slot, watches health after the switch, and rolls back on consecutive failures.'],
-        ['04', 'Least-privilege operations', 'The switching mechanism is a marker file, so publishing does not require IIS administrator rights.']
+        ['Zero-downtime switches', 'In-flight requests finish safely on the previous slot while new visitors land immediately on the warmed-up release.'],
+        ['Same server, zero license cost', 'Uses IIS, URL Rewrite, ARR, and Caddy on the Windows Server you already pay for, with no containers required.'],
+        ['Automatic safety net', 'Verifies every file hash, warms up the inactive slot, watches health after the switch, and rolls back on consecutive failures.'],
+        ['Least-privilege operations', 'The switching mechanism is a marker file, so publishing does not require IIS administrator rights.']
       ],
-      demoTitle: 'See it working in two minutes',
+      demoTitle: 'Run the local demo in two minutes',
       demoSub: 'Requires Node.js 22+. Nothing is installed or changed on your machine.',
-      openLab: 'Then try the real IIS Express + Caddy lab →',
-      chaptersTitle: 'The complete 9-chapter guide',
-      chaptersSub: 'Short, practical chapters covering local practice, app readiness, installation, Hangfire, SQL Server, security, and troubleshooting.',
+      openLab: 'Next: run the real IIS Express + Caddy lab →',
+      chaptersTitle: 'Guide chapters',
+      chaptersSub: 'Read in order the first time. Each chapter covers one concrete step from local testing to production checklists.',
       chapterDescs: {
         '01': 'The parts, request path, and why simpler shortcuts fall short.',
         '02': 'Practice publishing, breaking, and rolling back with IIS Express and Caddy.',
@@ -49,40 +44,36 @@
       noHits: 'No matching sections found.',
       grpOverview: 'Overview', grpGuide: 'Guide (9 chapters)', grpExtra: 'Project',
       viewSource: 'View source on GitHub ↗',
-      samplesTitle: 'Ready-to-adapt code samples & configuration',
+      samplesTitle: 'Ready-to-adapt code samples and configuration',
       samplesSub: 'Every file below comes straight from the repository so you can review and copy it into your own ASP.NET project.',
       copy: 'Copy', copied: 'Copied!',
-      footerNote: 'MIT License · Built for Windows Server & IIS teams'
+      toggleTheme: 'Toggle theme',
+      footerNote: 'MIT License · Built for Windows Server and IIS teams'
     },
     pt: {
       brandName: 'Publicação Blue/Green no IIS',
       pageTitle: 'Publicação Blue/Green no IIS · Deploy sem indisponibilidade em um único Windows Server',
       navHome: 'Início', navDocs: 'Guia', navSamples: 'Exemplos de código',
-      heroPill: 'Windows Server · IIS · Sem custo extra',
-      heroTitle: 'Publique no IIS em horário comercial sem derrubar os usuários.',
-      heroSub: 'Mantenha duas cópias isoladas da sua aplicação ASP.NET no mesmo Windows Server, aqueça e valide a versão real antes de qualquer pessoa vê-la e reverta em segundos.',
-      ctaGuide: 'Ler o guia de 9 capítulos', ctaDemo: 'Testar em 2 minutos', ctaGithub: 'Ver no GitHub',
-      stats: [
-        ['1 servidor', 'Sem segunda máquina ou balanceador pago'],
-        ['< 1 seg', 'Troca instantânea por arquivo marcador'],
-        ['14 testes', 'Validado com IIS Express e Caddy reais']
-      ],
-      simTitle: 'Simulador Interativo da Troca A/B',
-      simEntry: 'Entrada Fixa', simSel: 'Seletor',
-      simPub: 'Publicar próxima versão', simRoll: 'Reversão instantânea', simDef: 'Simular build quebrada',
-      pillarsTitle: 'Feito para equipes reais de Windows Server',
-      pillarsSub: 'Nasceu da operação diária de um sistema corporativo em ASP.NET e foi reescrito do zero para qualquer equipe adotar com segurança.',
+      heroTitle: 'Publicação Blue/Green em um único servidor IIS',
+      heroSub: 'Guia prático, scripts PowerShell e laboratório local para publicar versões ASP.NET em horário comercial sem derrubar os usuários, usando IIS, URL Rewrite, ARR e Caddy no mesmo Windows Server.',
+      ctaGuide: 'Começar pelo capítulo 1 →',
+      simTitle: 'Diagrama interativo da troca A/B',
+      simEntry: 'Entrada fixa', simSel: 'Seletor',
+      simModeHealthy: 'Build saudável', simModeBroken: 'Build com defeito',
+      simPub: 'Publicar próxima versão', simRoll: 'Reverter',
+      pillarsTitle: 'Resumo técnico da arquitetura',
+      pillarsSub: 'Extraído da operação real de um sistema corporativo em ASP.NET e reescrito em scripts genéricos para qualquer equipe.',
       pillars: [
-        ['01', 'Troca sem indisponibilidade', 'Requisições em andamento terminam no lado anterior enquanto os novos acessos já caem na versão nova aquecida.'],
-        ['02', 'Mesmo servidor, custo zero', 'Usa IIS, URL Rewrite, ARR e Caddy no Windows Server que você já possui, sem contêineres nem licenças extras.'],
-        ['03', 'Rede de proteção automática', 'Confere o hash de cada arquivo, aquece o lado inativo, vigia a saúde após a troca e reverte sozinho diante de falhas seguidas.'],
-        ['04', 'Menor privilégio operacional', 'A troca acontece por um arquivo marcador, então quem publica não precisa de permissão administrativa no IIS.']
+        ['Troca sem indisponibilidade', 'Requisições em andamento terminam no lado anterior enquanto os novos acessos já caem na versão nova aquecida.'],
+        ['Mesmo servidor, sem licença extra', 'Usa IIS, URL Rewrite, ARR e Caddy no Windows Server já existente, sem contêineres nem balanceador pago.'],
+        ['Verificação antes e depois da troca', 'Confere o hash de cada arquivo, aquece o lado inativo, vigia a saúde após a troca e reverte sozinho diante de falhas seguidas.'],
+        ['Publicação sem privilégio de administrador', 'A troca acontece por um arquivo marcador, então quem publica não precisa de permissão administrativa no IIS.']
       ],
-      demoTitle: 'Veja funcionando em dois minutos',
+      demoTitle: 'Teste local em dois minutos',
       demoSub: 'Requer Node.js 22+. Nada é instalado nem modificado no seu computador.',
-      openLab: 'Depois teste o laboratório real com IIS Express e Caddy →',
-      chaptersTitle: 'O guia completo em 9 capítulos',
-      chaptersSub: 'Capítulos curtos e práticos cobrindo laboratório local, preparo da aplicação, instalação, Hangfire, SQL Server, segurança e solução de problemas.',
+      openLab: 'Próximo passo: laboratório real com IIS Express e Caddy →',
+      chaptersTitle: 'Capítulos do guia',
+      chaptersSub: 'Leia na ordem na primeira vez. Cada capítulo cobre uma etapa prática, do teste local às listas de verificação em produção.',
       chapterDescs: {
         '01': 'As peças, o caminho da requisição e por que atalhos simples falham.',
         '02': 'Pratique publicar, quebrar e reverter com IIS Express e Caddy.',
@@ -101,6 +92,7 @@
       samplesTitle: 'Exemplos de código e configuração prontos para adaptar',
       samplesSub: 'Cada arquivo abaixo vem diretamente do repositório para você revisar e levar para a sua aplicação ASP.NET.',
       copy: 'Copiar', copied: 'Copiado!',
+      toggleTheme: 'Alternar tema',
       footerNote: 'Licença MIT · Feito para equipes de Windows Server e IIS'
     }
   };
@@ -328,13 +320,14 @@
     '07-security.md': '07', '07-seguranca.md': '07',
     '08-troubleshooting.md': '08', '08-solucao-de-problemas.md': '08',
     '09-checklists.md': '09', '09-listas-de-verificacao.md': '09',
-    'CONTRIBUTING.md': 'contributing'
+    'CONTRIBUTING.md': 'contributing', 'CONTRIBUTING.pt-BR.md': 'contributing'
   };
 
   let lang = detectInitialLang();
   let view = 'home';
   let currentDoc = '01';
   let simBusy = false;
+  let simBrokenMode = false;
   let simState = { active: 'A', verA: 'v1.4', verB: 'v1.4', nextMinor: 5, rollbackReady: false };
 
   function detectInitialLang() {
@@ -491,25 +484,22 @@
 
   function renderHome() {
     const t = UI[lang];
-    document.getElementById('hero-pill').textContent = t.heroPill;
     document.getElementById('hero-title').textContent = t.heroTitle;
     document.getElementById('hero-sub').textContent = t.heroSub;
     document.getElementById('cta-guide').textContent = t.ctaGuide;
-    document.getElementById('cta-demo').textContent = t.ctaDemo;
-    document.getElementById('cta-github').textContent = t.ctaGithub;
-    document.getElementById('hero-stats').innerHTML = t.stats.map(s => `<div class="stat"><strong>${esc(s[0])}</strong><span>${esc(s[1])}</span></div>`).join('');
 
     document.getElementById('sim-title').textContent = t.simTitle;
     document.getElementById('sim-entry-name').textContent = t.simEntry;
     document.getElementById('sim-sel-name').textContent = t.simSel;
+    document.getElementById('sim-mode-healthy').textContent = t.simModeHealthy;
+    document.getElementById('sim-mode-broken').textContent = t.simModeBroken;
     document.getElementById('sim-publish').textContent = t.simPub;
     document.getElementById('sim-rollback').textContent = t.simRoll;
-    document.getElementById('sim-defect').textContent = t.simDef;
 
     document.getElementById('pillars-title').textContent = t.pillarsTitle;
     document.getElementById('pillars-sub').textContent = t.pillarsSub;
     document.getElementById('pillars-grid').innerHTML = t.pillars.map(p =>
-      `<div class="pillar"><span class="pillar-icon">${esc(p[0])}</span><h3>${esc(p[1])}</h3><p>${esc(p[2])}</p></div>`
+      `<div class="pillar-item"><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p></div>`
     ).join('');
 
     document.getElementById('demo-title').textContent = t.demoTitle;
@@ -523,7 +513,7 @@
     grid.innerHTML = CONTENT.docs.filter(d => d.group === 'guide').map(d => {
       const title = lang === 'pt' ? d.titlePt : d.titleEn;
       const desc = t.chapterDescs[d.id] || '';
-      return `<button type="button" class="chapter-card" data-open-doc="${d.id}"><span class="chapter-num">${lang === 'pt' ? 'Capítulo' : 'Chapter'} ${d.tag}</span><strong>${esc(title)}</strong><span>${esc(desc)}</span></button>`;
+      return `<button type="button" class="chapter-row" data-open-doc="${d.id}"><span class="chapter-idx">${esc(d.tag)}</span><span class="chapter-body"><strong>${esc(title)}</strong><span>${esc(desc)}</span></span></button>`;
     }).join('');
     grid.querySelectorAll('[data-open-doc]').forEach(btn => {
       btn.addEventListener('click', () => openDoc(btn.dataset.openDoc));
@@ -534,22 +524,36 @@
   function updateSimUI(customLog) {
     const isPt = lang === 'pt';
     const isB = simState.active === 'B';
+    const activeVer = isB ? simState.verB : simState.verA;
     const slotA = document.getElementById('sim-slot-a');
     const slotB = document.getElementById('sim-slot-b');
     slotA.className = 'sim-slot' + (!isB ? ' active' : '');
     slotB.className = 'sim-slot' + (isB ? ' active' : '');
+    document.getElementById('sim-slot-a-name').textContent = isPt ? 'Lado A' : 'Slot A';
+    document.getElementById('sim-slot-b-name').textContent = isPt ? 'Lado B' : 'Slot B';
     document.getElementById('sim-ver-a').textContent = simState.verA;
     document.getElementById('sim-ver-b').textContent = simState.verB;
     document.getElementById('sim-state-a').textContent = !isB ? (isPt ? 'Atendendo tráfego ativo' : 'Serving live traffic') : (isPt ? 'Pronto para reversão' : 'Ready for rollback');
-    document.getElementById('sim-state-b').textContent = isB ? (isPt ? 'Atendendo tráfego ativo' : 'Serving live traffic') : (isPt ? 'Em espera (pronto)' : 'Standby (ready)');
+    document.getElementById('sim-state-b').textContent = isB ? (isPt ? 'Atendendo tráfego ativo' : 'Serving live traffic') : (isPt ? 'Em espera, pronto' : 'Standby, ready');
     document.getElementById('sim-bar-a').style.width = !isB ? '100%' : '0%';
     document.getElementById('sim-bar-b').style.width = isB ? '100%' : '0%';
     document.getElementById('sim-marker').textContent = 'state/active-B: ' + (isB ? (isPt ? 'presente' : 'present') : (isPt ? 'ausente' : 'absent'));
-    document.getElementById('sim-live-label').textContent = (isPt ? 'Lado ' : 'Slot ') + simState.active + (isPt ? ' no ar · ' : ' live · ') + (isB ? simState.verB : simState.verA);
+    document.getElementById('sim-live-label').textContent = (isPt ? 'Lado ' : 'Slot ') + simState.active + (isPt ? ' ativo · ' : ' active · ') + activeVer;
     document.getElementById('sim-rollback').disabled = simBusy || !simState.rollbackReady;
     document.getElementById('sim-publish').disabled = simBusy;
-    document.getElementById('sim-defect').disabled = simBusy;
-    if (customLog) document.getElementById('sim-log').textContent = customLog;
+    document.getElementById('sim-log').textContent = customLog || (isPt
+      ? `O tráfego está no Lado ${simState.active} (${activeVer}). Escolha o cenário e clique em publicar para acompanhar a troca.`
+      : `Traffic is on Slot ${simState.active} (${activeVer}). Choose a release mode and publish to watch the switch.`);
+  }
+
+  function setSimMode(broken) {
+    simBrokenMode = broken;
+    const okBtn = document.getElementById('sim-mode-healthy');
+    const badBtn = document.getElementById('sim-mode-broken');
+    okBtn.classList.toggle('active', !broken);
+    okBtn.setAttribute('aria-checked', String(!broken));
+    badBtn.classList.toggle('active', broken);
+    badBtn.setAttribute('aria-checked', String(broken));
   }
 
   function runSimPublish(broken) {
@@ -566,7 +570,6 @@
 
     document.getElementById('sim-publish').disabled = true;
     document.getElementById('sim-rollback').disabled = true;
-    document.getElementById('sim-defect').disabled = true;
 
     slotEl.className = 'sim-slot warming';
     verEl.textContent = nextVer;
@@ -588,7 +591,6 @@
           ? `Publicação recusada antes da troca! Nenhum usuário saiu do Lado ${simState.active}.`
           : `Release refused before switching! Zero users ever left Slot ${simState.active}.`;
         document.getElementById('sim-publish').disabled = false;
-        document.getElementById('sim-defect').disabled = false;
         document.getElementById('sim-rollback').disabled = true;
         return;
       }
@@ -626,7 +628,7 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'side-btn' + (d.id === currentDoc ? ' active' : '');
-      btn.innerHTML = `<span>${esc(lang === 'pt' ? d.titlePt : d.titleEn)}</span><span class="side-tag">${esc(d.tag)}</span>`;
+      btn.innerHTML = `<span>${esc(lang === 'pt' ? d.titlePt : d.titleEn)}</span>${d.tag ? `<span class="side-tag">${esc(d.tag)}</span>` : ''}`;
       btn.addEventListener('click', () => openDoc(d.id));
       groups[d.group].appendChild(btn);
     });
@@ -684,7 +686,7 @@
     const list = document.getElementById('samples-list');
     list.innerHTML = CONTENT.samples.map((s, idx) => {
       const cid = 'sample-' + idx;
-      return `<div class="sample-card">
+      return `<div class="sample-block">
         <h3>${esc(lang === 'pt' ? s.titlePt : s.titleEn)}</h3>
         <div class="sample-path">${esc(s.path)} · <a href="${REPO_URL}/blob/main/${s.path}" target="_blank" rel="noopener">GitHub ↗</a></div>
         <div class="code-wrap">
@@ -735,12 +737,16 @@
     document.getElementById('tab-docs').textContent = t.navDocs;
     document.getElementById('tab-samples').textContent = t.navSamples;
     document.getElementById('footer-note').textContent = t.footerNote;
+    const themeBtn = document.getElementById('theme-toggle');
+    themeBtn.title = t.toggleTheme;
+    themeBtn.setAttribute('aria-label', t.toggleTheme);
     document.getElementById('lang-en').classList.toggle('active', lang === 'en');
     document.getElementById('lang-pt').classList.toggle('active', lang === 'pt');
 
     document.getElementById('view-home').classList.toggle('hidden', view !== 'home');
     document.getElementById('view-docs').classList.toggle('hidden', view !== 'docs');
     document.getElementById('view-samples').classList.toggle('hidden', view !== 'samples');
+    document.body.classList.toggle('docs-open', view !== 'home');
     document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === view));
 
     renderHome();
@@ -804,8 +810,12 @@
       try { localStorage.setItem('iisbg-theme', next); } catch {}
     });
 
+    const nav = document.getElementById('navbar');
+    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 12);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
     document.getElementById('cta-guide').addEventListener('click', () => openDoc('01'));
-    document.getElementById('cta-demo').addEventListener('click', () => document.getElementById('demo-section').scrollIntoView({ behavior: 'smooth' }));
     document.getElementById('open-lab-btn').addEventListener('click', () => openDoc('02'));
     document.getElementById('copy-demo').addEventListener('click', () => {
       if (!navigator.clipboard) return;
@@ -816,9 +826,10 @@
       }).catch(() => {});
     });
 
-    document.getElementById('sim-publish').addEventListener('click', () => runSimPublish(false));
+    document.getElementById('sim-mode-healthy').addEventListener('click', () => setSimMode(false));
+    document.getElementById('sim-mode-broken').addEventListener('click', () => setSimMode(true));
+    document.getElementById('sim-publish').addEventListener('click', () => runSimPublish(simBrokenMode));
     document.getElementById('sim-rollback').addEventListener('click', runSimRollback);
-    document.getElementById('sim-defect').addEventListener('click', () => runSimPublish(true));
     document.getElementById('docs-search').addEventListener('input', ev => renderSearch(ev.target.value));
     window.addEventListener('hashchange', () => { applyHash(); renderAll(); });
 
