@@ -629,7 +629,6 @@
   function renderDocs() {
     const t = UI[lang];
     document.getElementById('docs-search').placeholder = t.searchPh;
-    document.getElementById('grp-overview').textContent = t.grpOverview;
     document.getElementById('grp-guide').textContent = t.grpGuide;
     document.getElementById('grp-extra').textContent = t.grpExtra;
 
@@ -639,7 +638,7 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'side-btn' + (d.id === currentDoc ? ' active' : '');
-      btn.innerHTML = `<span>${esc(lang === 'pt' ? d.titlePt : d.titleEn)}</span>${d.tag ? `<span class="side-tag">${esc(d.tag)}</span>` : ''}`;
+      btn.textContent = lang === 'pt' ? d.titlePt : d.titleEn;
       btn.addEventListener('click', () => openDoc(d.id));
       groups[d.group].appendChild(btn);
     });
