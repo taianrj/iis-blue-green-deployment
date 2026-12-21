@@ -70,7 +70,14 @@
                 <strong id="sim-sel-name">Selector</strong>
                 <span class="sim-node-sub">Caddy · 127.0.0.1</span>
               </div>
-              <div class="sim-wire" aria-hidden="true"><span class="packet p-delay"></span></div>
+              <div class="sim-fork" id="sim-fork" data-active="A" aria-hidden="true">
+                <svg viewBox="0 0 84 180" preserveAspectRatio="none">
+                  <path class="fork-line fork-a" d="M 0 90 C 36 90, 44 44, 80 44" />
+                  <polygon class="fork-arrow fork-a" points="76,39 84,44 76,49" />
+                  <path class="fork-line fork-b" d="M 0 90 C 36 90, 44 136, 80 136" />
+                  <polygon class="fork-arrow fork-b" points="76,131 84,136 76,141" />
+                </svg>
+              </div>
               <div class="sim-branches">
                 <div class="sim-slot active" id="sim-slot-a">
                   <div class="slot-head">

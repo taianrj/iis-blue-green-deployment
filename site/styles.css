@@ -349,7 +349,7 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
 
 .sim-diagram {
   display: grid;
-  grid-template-columns: minmax(150px, 0.9fr) 44px minmax(160px, 0.95fr) 44px minmax(260px, 1.6fr);
+  grid-template-columns: minmax(150px, 0.9fr) 44px minmax(160px, 0.95fr) 78px minmax(240px, 1.25fr);
   align-items: center;
   padding: 24px 20px;
   background: var(--surface-tint);
@@ -393,9 +393,47 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
 }
 
 .sim-branches {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sim-fork {
+  width: 78px;
+  height: 176px;
+}
+.sim-fork svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+.fork-line {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+  transition: stroke 220ms var(--ease), stroke-width 220ms var(--ease);
+}
+.fork-arrow {
+  fill: var(--border);
+  transition: fill 220ms var(--ease);
+}
+.sim-fork[data-active="A"] .fork-line.fork-a,
+.sim-fork[data-active="B"] .fork-line.fork-b {
+  stroke: var(--ok-border);
+  stroke-width: 2.75;
+  stroke-dasharray: 8 5;
+  animation: fork-flow 0.9s linear infinite;
+}
+.sim-fork[data-active="A"] .fork-arrow.fork-a,
+.sim-fork[data-active="B"] .fork-arrow.fork-b {
+  fill: var(--ok-border);
+}
+
+@keyframes fork-flow {
+  from { stroke-dashoffset: 26; }
+  to { stroke-dashoffset: 0; }
 }
 
 .sim-slot {
@@ -832,6 +870,7 @@ th { font-weight: 600; color: var(--text); border-bottom-width: 2px; }
     height: 20px;
     margin: 0 auto;
   }
+  .sim-fork { display: none; }
   .packet { display: none; }
   .demo-box { grid-template-columns: 1fr; }
   .docs-layout { grid-template-columns: 1fr; }
@@ -852,5 +891,6 @@ th { font-weight: 600; color: var(--text); border-bottom-width: 2px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .packet { animation: none; display: none; }
+  .fork-line { animation: none !important; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
 }

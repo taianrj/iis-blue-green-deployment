@@ -525,10 +525,14 @@
     const isPt = lang === 'pt';
     const isB = simState.active === 'B';
     const activeVer = isB ? simState.verB : simState.verA;
+    const nextVerLabel = 'v1.' + simState.nextMinor;
     const slotA = document.getElementById('sim-slot-a');
     const slotB = document.getElementById('sim-slot-b');
     slotA.className = 'sim-slot' + (!isB ? ' active' : '');
     slotB.className = 'sim-slot' + (isB ? ' active' : '');
+    const fork = document.getElementById('sim-fork');
+    if (fork) fork.setAttribute('data-active', simState.active);
+    document.getElementById('sim-publish').textContent = `${UI[lang].simPub} (${nextVerLabel})`;
     document.getElementById('sim-slot-a-name').textContent = isPt ? 'Lado A' : 'Slot A';
     document.getElementById('sim-slot-b-name').textContent = isPt ? 'Lado B' : 'Slot B';
     document.getElementById('sim-ver-a').textContent = simState.verA;
